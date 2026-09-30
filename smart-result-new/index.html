@@ -57,13 +57,14 @@ img{max-width:100%; display:block}
 
 /* ---------- фиксированный фон на всю страницу ---------- */
 .page-bg{position:fixed; inset:0; z-index:var(--z-bg); overflow:hidden}
-.page-bg img{width:100%; height:100%; object-fit:cover; object-position:26% 50%}
+.page-bg picture{display:block; width:100%; height:100%}
+.page-bg img{width:100%; height:100%; object-fit:cover; object-position:100% 50%}
 .page-veil{position:fixed; inset:0; z-index:var(--z-veil); pointer-events:none;
   background:linear-gradient(104deg,
-    oklch(98.6% 0.003 275 / .90) 0%,
-    oklch(98.6% 0.003 275 / .72) 30%,
-    oklch(98.6% 0.003 275 / .30) 62%,
-    oklch(98.6% 0.003 275 / .12) 88%);
+    oklch(98.6% 0.003 275 / .62) 0%,
+    oklch(98.6% 0.003 275 / .40) 34%,
+    oklch(98.6% 0.003 275 / .08) 64%,
+    oklch(98.6% 0.003 275 / 0) 88%);
 }
 .sun, .rays{position:fixed; inset:0; z-index:var(--z-veil); pointer-events:none}
 .sun{background:radial-gradient(56% 64% at 86% 16%, oklch(99% 0.02 90 / .20), transparent 64%); mix-blend-mode:screen}
@@ -198,11 +199,11 @@ footer a:hover{border-color:var(--accent)}
   .about .head{grid-template-columns:1fr; gap:22px}
   .about .head h2{max-width:none}
   .hero{min-height:min(86svh,700px)}
-  .page-bg img{object-position:62% 44%}
+  .page-bg img{object-position:50% 50%}
   .page-veil{background:linear-gradient(180deg,
-    oklch(98.6% 0.003 275 / .88) 0%,
-    oklch(98.6% 0.003 275 / .70) 50%,
-    oklch(98.6% 0.003 275 / .40) 100%)}
+    oklch(98.6% 0.003 275 / .72) 0%,
+    oklch(98.6% 0.003 275 / .52) 50%,
+    oklch(98.6% 0.003 275 / .20) 100%)}
   .svc-cta{flex-direction:column; align-items:flex-start}
   footer .row{grid-template-columns:1fr; gap:2px}
   footer .k{font-size:.92rem}
@@ -228,11 +229,12 @@ footer a:hover{border-color:var(--accent)}
 <a class="skip" href="#top">Перейти к содержанию</a>
 
 <div class="page-bg" aria-hidden="true">
-  <img src="hero.jpg" srcset="hero-m.jpg 1000w, hero.jpg 2560w" sizes="100vw" alt="" width="2560" height="1098" fetchpriority="high" decoding="async">
+  <picture>
+    <source media="(max-width: 760px)" srcset="hero-m.jpg">
+    <img src="hero.jpg" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+  </picture>
 </div>
 <div class="page-veil" aria-hidden="true"></div>
-<div class="sun" aria-hidden="true"></div>
-<div class="rays" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap">
