@@ -27,12 +27,14 @@
 <meta name="twitter:image" content="https://aletheia-ai.ru/og-v5.jpg">
 <meta name="theme-color" content="#06060d">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Дефолтная пара: Unbounded (заголовки, характер) + Onest (текст, чистый гротеск).
      Панель подбора стиля вынесена из прода 20.09 — лежит в _tools-tweaks-panel.html. -->
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site-v3.css?v=prod-20260921-0843">
+<!-- 15.11: шрифты со своего домена (fonts/), без Google Fonts в критическом пути.
+     Предзагружаем только кириллицу обеих семей — ею набран первый экран. -->
+<link rel="preload" href="/fonts/gNMKW3F-SZuj7xmb-HYoEoeyxMI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Yq6W-LOTXCb04q32xlpwv8ZfvRIkSYZH.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts-home.css?v=mw-20261115">
+<link rel="stylesheet" href="site-v3.css?v=mw-20261115">
 <!-- Предзагрузка кадра снята 21.09: он больше не на первом экране, а в разделе
      AI-сотрудников, и грузится лениво. -->
 </head>
@@ -156,8 +158,12 @@
            самый крупный объект экрана был про один продукт и спорил с заголовком.
            Здесь он на своём месте и показывает ровно то, о чём раздел. -->
       <figure class="flag-media">
-        <img src="hero-phone.png" width="1400" height="2480" loading="lazy"
+        <picture>
+          <source type="image/avif" srcset="hero-phone-340.avif 340w, hero-phone-680.avif 680w, hero-phone-1020.avif 1020w" sizes="340px">
+          <source type="image/webp" srcset="hero-phone-340.webp 340w, hero-phone-680.webp 680w, hero-phone-1020.webp 1020w" sizes="340px">
+          <img src="hero-phone.png" width="1400" height="2480" loading="lazy" decoding="async"
              alt="Переписка в Telegram: AI-сотрудник утром сам присылает вчерашние цифры, получает голосовое от владельца, отвечает «принял» и возвращается со сводкой и файлом Excel.">
+        </picture>
         <figcaption>Так это выглядит у&nbsp;владельца: голосовое утром&nbsp;— готовые цифры
           и&nbsp;файл к&nbsp;завтраку.</figcaption>
       </figure>
@@ -376,9 +382,9 @@
 
 </script>
 <!-- Живая нейросеть: общий фон для всех страниц -->
-<script src="lead-form.js?v=prod-20260921-0843"></script>
-<script src="nav-menu.js?v=prod-20260921-0843"></script>
-<script src="analytics-events.js?v=prod-20260921-0843"></script>
+<script src="lead-form.js?v=mw-20261115" defer></script>
+<script src="nav-menu.js?v=mw-20261115" defer></script>
+<script src="analytics-events.js?v=mw-20261115" defer></script>
 <!-- <script src="nn-bg.js"></script> сеть агентов, см. комментарий в шапке -->
 </body>
 </html>

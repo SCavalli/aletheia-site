@@ -19,20 +19,27 @@
   /* 20.09, аудит A09: кликабельная иконка без семантики — для скринридера просто
      картинка. Размечаем label как кнопку с состоянием и связью с меню, добавляем
      клавиатуру. Разметка остаётся label+checkbox, поэтому без JS меню по-прежнему
-     открывается — здесь мы только досыпаем доступность. */
+     открывается — здесь мы только досыпаем доступность.
+     15.11: role="button" на label запрещён спецификацией ARIA (Lighthouse:
+     aria-allowed-role). Теперь при живом JS label подменяется настоящей кнопкой:
+     Enter/Space, фокус и роль у неё родные. Без JS остаётся label — как было. */
+  if (burger && burger.tagName === 'LABEL'){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = burger.className;
+    btn.setAttribute('aria-label', burger.getAttribute('aria-label') || 'Меню');
+    while (burger.firstChild) btn.appendChild(burger.firstChild);
+    burger.replaceWith(btn);
+    burger = btn;
+    burger.addEventListener('click', function(){
+      toggle.checked = !toggle.checked;
+      syncState();
+    });
+  }
   if (burger){
     if (!menu.id) menu.id = 'nav-menu';
-    burger.setAttribute('role','button');
-    burger.setAttribute('tabindex','0');
     burger.setAttribute('aria-controls', menu.id);
     burger.setAttribute('aria-expanded', toggle.checked ? 'true' : 'false');
-    burger.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
-        e.preventDefault();
-        toggle.checked = !toggle.checked;
-        syncState();
-      }
-    });
   }
 
   function syncState(){
@@ -54,8 +61,8 @@
   });
 
   /* 2. Нажали мимо меню и мимо бургера — тоже закрываем.
-        Важно: нажатие на label порождает ВТОРОЙ click, у которого target —
-        сам скрытый чекбокс. Без проверки на него меню закрывалось в тот же миг,
+        Важно (для варианта без подмены на кнопку): нажатие на label порождает
+        ВТОРОЙ click, у которого target — сам скрытый чекбокс. Без проверки на него меню закрывалось в тот же миг,
         как открывалось, и бургер выглядел неработающим. */
   document.addEventListener('click', function(e){
     if (!toggle.checked) return;

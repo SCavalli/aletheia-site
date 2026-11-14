@@ -59,6 +59,9 @@ nav{background:rgba(6,6,13,.72);backdrop-filter:blur(16px);border-bottom:1px sol
   background-repeat:no-repeat;background-position:center}
 .logo .mark::after{content:none}
 .nav-links{gap:2rem;font-size:15px;color:var(--muted)}
+/* 15.11: nav-menu.js подменяет label бургера на <button>. Снимаем только UA-стили
+   кнопки; нулевая специфичность :where() — правила .nav-burger ниже по-прежнему главные. */
+:where(button.nav-burger){appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
 .nav-burger{border:1px solid var(--bd-strong);border-radius:10px;background:transparent}
 
 /* ---------- кнопки: одна форма на весь сайт ---------- */

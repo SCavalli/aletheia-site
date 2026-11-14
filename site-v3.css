@@ -84,6 +84,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
    было нельзя вообще. Теперь бургер на CSS-чекбоксе — без JS, потому что
    навигация не имеет права зависеть от того, выполнился ли скрипт. */
 .nav-toggle{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+/* 15.11: nav-menu.js подменяет label бургера на <button>. Снимаем только UA-стили
+   кнопки; нулевая специфичность :where() — правила .nav-burger ниже по-прежнему главные. */
+:where(button.nav-burger){appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
 .nav-burger{display:none}
 @media(max-width:1080px){
   .nav-in{height:64px;gap:12px;position:relative}
@@ -284,12 +287,17 @@ h2{max-width:min(100%,22ch);
 /* ---------- MOTION ----------
    Reveal ТОЛЬКО на первом экране и только как усиление уже видимого:
    базовое состояние — контент виден. JS ничего не прячет. */
-.rise{animation:rise .9s var(--ease) both}
-.rise:nth-child(1){animation-delay:.04s}
-.rise:nth-child(2){animation-delay:.12s}
-.rise:nth-child(3){animation-delay:.2s}
-.rise:nth-child(4){animation-delay:.28s}
-.rise:nth-child(5){animation-delay:.36s}
+.rise{animation:rise .9s var(--ease) both;
+  /* Каскад шагом 80 мс от позиции в родителе: .04, .12, .20… (15.11, sibling-index) */
+  animation-delay:calc(sibling-index() * 80ms - 40ms)}
+/* Браузеры без sibling-index() (Firefox до 154, Safari до 26.2) — прежняя ручная лесенка */
+@supports not (animation-delay: calc(sibling-index() * 1ms)){
+  .rise:nth-child(1){animation-delay:.04s}
+  .rise:nth-child(2){animation-delay:.12s}
+  .rise:nth-child(3){animation-delay:.2s}
+  .rise:nth-child(4){animation-delay:.28s}
+  .rise:nth-child(5){animation-delay:.36s}
+}
 /* В анимации НЕТ opacity — сознательно. С fill-mode both стартовое состояние
    применяется до старта, и любой headless-рендер (краулер, превью, скриншот)
    поймал бы пустой экран. Ровно та болезнь, что была в v2. Двигаем только позицию:
@@ -581,11 +589,14 @@ h2{max-width:min(100%,22ch);
 
 .price-note{margin-top:var(--gap-m);color:var(--muted);font-size:15px;max-width:70ch;
   text-wrap:pretty}
-.price-note a{color:#c9a9b7;text-decoration:none;white-space:nowrap}
+.price-note a{color:#c9a9b7;white-space:nowrap;
+  /* 15.11: ссылку в тексте отличаем не только цветом (WCAG 1.4.1) — тонкое подчёркивание */
+  text-decoration:underline 1px rgba(201,169,183,.45);text-underline-offset:.22em;
+  transition:text-decoration-color .2s}
 /* На узких экранах длинная ссылка с nowrap не помещалась в 350px и давала
    горизонтальную прокрутку в один пиксель. Ниже 600px даём ей переноситься. */
 @media(max-width:600px){.price-note a{white-space:normal}}
-.price-note a:hover{text-decoration:underline}
+.price-note a:hover{text-decoration-color:currentColor}
 
 @media(max-width:900px){
   .tier{grid-template-columns:1fr;gap:8px}
@@ -905,6 +916,7 @@ h2{max-width:min(100%,22ch);
 img{max-width:100%;height:auto}
 
 .flag-media{margin:var(--gap-l) 0 0;padding:0;max-width:340px}
+.flag-media picture{display:block}
 .flag-media img{display:block;width:100%;height:auto}
 .flag-media figcaption{margin-top:14px;max-width:34ch;color:var(--muted);
   font-size:15px;line-height:1.55;text-wrap:pretty}
