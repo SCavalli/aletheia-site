@@ -208,6 +208,26 @@ section[id],header[id]{scroll-margin-top:96px}
 .lead-ok,.lead-fail{margin-top:14px;color:var(--muted);font-size:15.5px;text-align:left}
 .lead-ok b{color:#cfdcec}
 
+/* ---------- выбор канала связи (23.11) ----------
+   Сергей: заявка «только телефон» неудобна — из Дубая в Москву не позвонишь.
+   Человек сам выбирает, где ему ответить; поле контакта подстраивается под выбор. */
+.lead-form textarea{width:100%;padding:14px 16px;border-radius:12px;background:transparent;
+  border:1px solid var(--bd);color:var(--ink);font:inherit;font-size:16px;line-height:1.45;resize:vertical;min-height:88px}
+.lead-form textarea::placeholder{color:var(--muted2)}
+.lead-form textarea:focus{outline:none;border-color:#cfdcec}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--bd-strong);color:var(--muted);font-size:15px;
+  transition:color .25s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease)}
+.chip:hover span{color:var(--ink)}
+.chip input:checked + span{color:var(--ink);border-color:#cfdcec;background:rgba(207,220,236,.08)}
+.chip input:focus-visible + span{outline:2px solid #cfdcec;outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.chip span{transition:none}}
+@media (max-width:480px){.chips{display:grid;grid-template-columns:1fr 1fr}.chip span{width:100%;justify-content:center}}
+
 /* ---------- подписи полей формы (20.09, аудит A20) ----------
    Плейсхолдер исчезает при вводе и не заменяет подпись: человек, заполнивший
    половину формы, уже не видит, что где. Подпись постоянная и связана с полем
