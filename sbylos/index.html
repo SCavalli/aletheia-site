@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сбылось — бинго желаний 2027</title>
+<meta name="description" content="Наговори желания голосом — Сбылось разложит их по красивой карте-бинго в Telegram. Отмечай, что сбылось, и собирай свой 2027.">
+<meta property="og:title" content="Сбылось — твои желания 2027 на одной карте">
+<meta property="og:description" content="Бинго желаний в Telegram: голосом, с картинками, с отметкой «Сбылось ✓».">
+<meta property="og:image" content="https://aletheia-ai.ru/sbylos/img/og.jpg?v=5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aletheia-ai.ru/sbylos/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Cormorant+Garamond:ital,wght@1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1EA;--ink:#2B2622;--mute:#6B6058;--gold:#8A6A3F;--sand:#C8B08A;--card:#FFFDF9;--line:#E7DBC9;--bordo:#8E2F45;--dark:#2B2622}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Prata,Georgia,serif;font-weight:400}
+.it{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500}
+.kick{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;margin:0}
+h2{font-size:clamp(28px,6.6vw,44px);line-height:1.12;margin:10px 0 14px}
+h2 .it{color:var(--bordo);font-size:1.12em}
+.lead{color:var(--mute);font-size:17px;max-width:520px}
+section{padding:64px 0}
+
+/* кнопка */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--bordo);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:17px 30px;border-radius:40px;box-shadow:0 10px 26px rgba(142,47,69,.28);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:var(--sand);color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.under{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:Prata,serif;font-size:22px;text-decoration:none}
+.logo span{color:var(--bordo)}
+.top a.mini{font-size:14px;font-weight:600;color:var(--bordo);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:30px}
+
+/* hero */
+.hero{padding:18px 0 40px}
+.hero .grid{display:grid;gap:34px;align-items:center}
+.hero h1{font-size:clamp(38px,10vw,64px);line-height:1.04;margin:12px 0 16px;letter-spacing:-.01em}
+.hero h1 .it{color:var(--bordo);font-size:1.1em}
+.stage{position:relative;max-width:min(360px,calc(100vw - 96px));margin:0 auto;width:100%}
+.hero{overflow-x:clip}
+.phone{position:relative;border-radius:38px;padding:9px;background:#1c1718;box-shadow:0 30px 60px -18px rgba(43,38,34,.45);z-index:2}
+.phone img{border-radius:30px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.phone.sm{border-radius:30px;padding:7px}
+.phone.sm img{border-radius:24px}
+.float{position:absolute;width:34%;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(43,38,34,.4);border:4px solid #fff;z-index:3}
+.float img{aspect-ratio:2/3;object-fit:cover;width:100%}
+.f1{left:-10%;top:16%;transform:rotate(-7deg)}
+.f2{right:-9%;bottom:14%;transform:rotate(6deg)}
+.chip{position:absolute;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -10px rgba(43,38,34,.35);white-space:nowrap}
+.c1{right:-4%;top:7%}
+.c2{left:-4%;bottom:5%}
+
+/* шаги */
+.steps{display:grid;gap:14px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px}
+.step .n{font-family:Prata,serif;font-size:42px;line-height:1;color:var(--sand)}
+.step h3{font-size:22px;margin:12px 0 6px}
+.step p{margin:0;color:var(--mute)}
+
+/* экраны */
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 24px;margin:26px -20px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 74%;max-width:300px;scroll-snap-align:center}
+.shot h3{font-size:20px;margin:16px 0 4px}
+.shot p{margin:0;color:var(--mute);font-size:15px}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin-top:-6px}
+.row{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:18px}
+.row img{border-radius:14px;width:100%}
+.row h3{font-size:24px;margin:0 0 6px}
+.row p{margin:0;color:var(--mute)}
+.feats{display:grid;gap:12px;margin-top:16px;grid-template-columns:1fr 1fr}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
+.feat .e{font-size:24px}
+.feat b{display:block;font-family:Prata,serif;font-weight:400;font-size:17px;margin:8px 0 4px;line-height:1.25}
+.feat span{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+
+/* гайд */
+.dark{background:var(--dark);color:#F6F1EA;border-radius:32px;margin:0 12px;padding:52px 0}
+.dark .kick{color:var(--sand)}
+.dark .lead{color:#D9CDBD}
+.dark h2 .it{color:var(--sand)}
+.guide{display:grid;gap:30px;align-items:center}
+.cover{max-width:280px;margin:0 auto;transform:rotate(-3deg);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -15px rgba(0,0,0,.6)}
+.guide ul{list-style:none;padding:0;margin:18px 0 26px}
+.guide li{padding:9px 0;border-bottom:1px solid rgba(200,176,138,.25);font-family:Prata,serif;font-size:18px}
+.guide li i{font-family:"Cormorant Garamond",serif;color:var(--sand);font-size:20px;margin-right:12px}
+
+/* цена */
+.price{display:grid;gap:14px;margin-top:28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.plan.main{border:2px solid var(--bordo);position:relative}
+.plan .tag{position:absolute;top:-13px;left:22px;background:var(--bordo);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+.plan .sum{font-family:Prata,serif;font-size:44px;line-height:1;margin:10px 0 4px}
+.plan .sum small{font-family:"Golos Text",sans-serif;font-size:16px;color:var(--mute)}
+.plan ul{padding:0;margin:16px 0 0;list-style:none}
+.plan li{padding:7px 0 7px 26px;position:relative;font-size:15px}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--bordo);font-weight:600}
+.plan .note{font-size:13px;color:var(--mute);margin-top:14px}
+.plan .btn.pay{display:flex;width:100%;margin-top:18px;padding:15px 20px;font-size:16px;box-shadow:none}
+.plan .btn.pay.ghost{background:transparent;color:var(--bordo);border:1.5px solid var(--bordo)}
+
+/* вопросы */
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 34px 20px 0;font-family:Prata,serif;font-size:18px;position:relative;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:15px;font-size:26px;color:var(--gold);font-family:"Golos Text",sans-serif;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--mute)}
+
+/* финал */
+.final{text-align:center}
+.final h2{color:#F6F1EA}
+.final .lead{margin:0 auto 28px}
+footer{padding:34px 0 44px;text-align:center;font-size:13px;color:var(--mute)}
+footer a{color:var(--mute)}
+
+@media (min-width:820px){
+  section{padding:96px 0}
+  .hero .grid{grid-template-columns:1.1fr .9fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .shots{justify-content:center;overflow:visible;margin:34px 0 0;padding:8px 0 24px}
+  .shot{flex:0 0 280px}
+  .hint{display:none}
+  .row{grid-template-columns:1.4fr 1fr;align-items:center;padding:30px}
+  .feats{grid-template-columns:repeat(4,1fr)}
+  .dark{margin:0 auto;max-width:1120px;padding:80px 0}
+  .guide{grid-template-columns:.8fr 1.2fr}
+  .price{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./">Сбылось<span>.</span></a>
+    <a class="mini" href="https://t.me/sbylos_bot?start=site">Открыть</a>
+  </header>
+</div>
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="kick">Бинго желаний · 2027</div>
+      <h1>Твои желания <span class="it">2027</span> — на&nbsp;одной карте</h1>
+      <p class="lead">Наговори мечты голосом — Сбылось разложит их по красивой карте-бинго прямо в&nbsp;Telegram. Отмечай, что сбылось, и&nbsp;собирай свой год.</p>
+      <p style="margin:28px 0 0"><a class="btn" href="https://t.me/sbylos_bot?start=site"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3Z"/></svg>Открыть в Telegram</a></p>
+    </div>
+    <div class="stage">
+      <div class="float f1"><img src="img/hw-sea.jpg" alt="" loading="eager"></div>
+      <div class="phone"><img src="img/app-map.jpg?v=5" alt="Карта-бинго желаний в приложении Сбылось"></div>
+      <div class="float f2"><img src="img/hw-paris.jpg" alt=""></div>
+      <div class="chip c1">Сбылось ✓</div>
+      <div class="chip c2">✨ 1 бинго</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Как это работает -->
+<section>
+  <div class="wrap">
+    <div class="kick">Как это работает</div>
+    <h2>Три шага — <span class="it">и год</span> перед глазами</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Расскажи голосом</h3><p>Наговори желания в чат или пришли скрины из Pinterest. Сбылось само разложит их по клеткам и перепишет так, будто они уже сбылись.</p></div>
+      <div class="step"><div class="n">02</div><h3>Получи карту</h3><p>24 желания на одной карте-бинго, в центре — твоё имя. Картинки, цвета и шрифты — как тебе красиво.</p></div>
+      <div class="step"><div class="n">03</div><h3>Отмечай «Сбылось»</h3><p>Сбылось — ставишь отметку. Собрала линию по горизонтали, вертикали или диагонали — у тебя бинго ✨</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Возможности с экранами -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Внутри</div>
+    <h2>Не список целей, а&nbsp;<span class="it">карта мечты</span></h2>
+    <div class="shots">
+      <div class="shot"><div class="phone sm"><img src="img/app-voice.jpg?v=5" alt="Экран «Наговорить голосом»" loading="lazy"></div><h3>Голос → карта</h3><p>Зажми микрофон и говори. Через несколько секунд желания уже в клетках.</p></div>
+      <div class="shot"><div class="phone sm"><img src="img/app-cell.jpg?v=5" alt="Экран желания: фото, оформление, состояние" loading="lazy"></div><h3>Каждое желание — своё</h3><p>Фото, цвет, шрифт и состояние одним словом: что ты почувствуешь, когда сбудется.</p></div>
+      <div class="shot"><div class="phone sm"><img src="img/app-map.jpg?v=5" alt="Готовая карта желаний" loading="lazy"></div><h3>Вся жизнь на одном экране</h3><p>Путешествия, тело, дом, любимое дело — или просто карта с небольшими хотелками, которые теряются в тысячах скринов.</p></div>
+    </div>
+    <p class="hint">листай →</p>
+
+    <div class="row">
+      <img src="img/app-row.jpg?v=5" alt="Желания с отметкой «сбылось»" loading="lazy">
+      <div><h3>Сбылось ✓</h3><p>Отмечаешь исполненное — и видишь, сколько мечтаний и желаний на самом деле сбывается. Так ты тренируешь свою мышцу, которая ведёт к самым главным мечтам.</p></div>
+    </div>
+
+    <div class="feats">
+      <div class="feat"><div class="e">🌙</div><b>«Время мечтать»</b><span>Напоминание в удобное тебе время.</span></div>
+      <div class="feat"><div class="e">💌</div><b>Поделись мечтой</b><span>Отправь желание открыткой тому, кто поможет ему сбыться.</span></div>
+      <div class="feat"><div class="e">🔮</div><b>Суть карты</b><span>Главные состояния — в одну фразу: «Твоя карта — это свобода, лёгкость и любовь».</span></div>
+      <div class="feat"><div class="e">🗺</div><b>Несколько карт</b><span>Отдельно — путешествия, тело, дом.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Гайд -->
+<section class="dark">
+  <div class="wrap guide">
+    <div class="cover"><img src="img/guide.jpg" alt="Обложка гайда «Мои желания 2027»" loading="lazy"></div>
+    <div>
+      <div class="kick">Подарок</div>
+      <h2>Гайд «Мои желания <span class="it">2027</span>»</h2>
+      <p class="lead">Если пока трудно назвать, чего хочешь, — начни с него. Аудит жизни за вечер:</p>
+      <ul>
+        <li><i>01</i>Чего я хочу на самом деле?</li>
+        <li><i>02</i>Что мне мешает?</li>
+        <li><i>03</i>Что я могу сделать уже сейчас?</li>
+      </ul>
+      <a class="btn gold" href="https://t.me/sbylos_bot?start=site">Забрать гайд в Telegram</a>
+      <p class="under" style="color:#A39686">Бот пришлёт PDF сразу после старта.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Цена -->
+<section>
+  <div class="wrap">
+    <div class="kick">Цена</div>
+    <h2>Начни <span class="it">бесплатно</span></h2>
+    <div class="price">
+      <div class="plan">
+        <div class="kick">Бесплатно</div>
+        <div class="sum">0 ₽</div>
+        <ul><li>3 желания на твоей карте</li><li>Голос и скрины → в клетки</li><li>Своё оформление</li></ul>
+      </div>
+      <div class="plan">
+        <div class="kick">Старт</div>
+        <div class="sum">369 ₽ <small>/ 30 дней</small></div>
+        <ul><li>До 5 карт по 24 желания</li><li>Желания текстом и фото</li><li>Без голосовых и скринов</li></ul>
+        <a class="btn pay ghost" href="https://t.me/sbylos_bot?start=pay369">Оплатить 369 ₽</a>
+      </div>
+      <div class="plan main">
+        <div class="tag">Популярный</div>
+        <div class="kick">Голос и скрины</div>
+        <div class="sum">690 ₽ <small>/ 30 дней</small></div>
+        <ul><li>До 8 карт по 24 желания</li><li>50 голосовых в месяц</li><li>75 скринов в месяц</li></ul>
+        <a class="btn pay" href="https://t.me/sbylos_bot?start=pay690">Оплатить 690 ₽</a>
+      </div>
+      <div class="plan">
+        <div class="kick">Максимум</div>
+        <div class="sum">1 490 ₽ <small>/ 30 дней</small></div>
+        <ul><li>До 15 карт по 24 желания</li><li>150 голосовых в месяц</li><li>250 скринов в месяц</li></ul>
+        <a class="btn pay ghost" href="https://t.me/sbylos_bot?start=pay1490">Оплатить 1 490 ₽</a>
+      </div>
+      <div class="plan">
+        <div class="kick">Во всех тарифах</div>
+        <ul>
+          <li>Работа с состоянием каждого желания</li>
+          <li>Ежедневные напоминания</li>
+          <li>Отслеживание исполненных желаний</li>
+          <li>Участие в годовом эксперименте</li>
+        </ul>
+        <p class="note">Карта или СБП. Перейти на тариф выше можно в любой день — карта и желания сохраняются.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Вопросы -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Вопросы</div>
+    <h2>Коротко о главном</h2>
+    <div class="faq">
+      <details><summary>Нужно что-то скачивать?</summary><p>Нет. Сбылось открывается прямо в Telegram — нажми кнопку, и карта уже перед тобой.</p></details>
+      <details><summary>Я не знаю, чего хочу. С чего начать?</summary><p>С гайда «Мои желания 2027» — бот пришлёт его сразу. А формулировки не мучай: просто расскажи своими словами, Сбылось само перепишет желание так, будто оно уже сбылось.</p></details>
+      <details><summary>Можно не голосом?</summary><p>Конечно. Пиши текстом и добавляй свои фото — желания встанут в клетки. А скрины и картинки из Pinterest Сбылось разбирает само в тарифах 690 ₽ и 1 490 ₽: желания встанут в клетки, а картинка станет фото желания.</p></details>
+      <details><summary>Что с оплатой после 30 дней?</summary><p>За 3 дня до конца бот напомнит и пришлёт ссылку, чтобы продлить. Карта и желания сохраняются.</p></details>
+      <details><summary>Кто видит мою карту?</summary><p>Только ты: карта не публикуется и никому не показывается. Другому человеку уйдёт лишь то желание, которым ты сама решишь поделиться.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="dark final">
+  <div class="wrap">
+    <div class="kick">Сбылось</div>
+    <h2>2027 начинается <span class="it">с&nbsp;карты</span></h2>
+    <p class="lead">Пять минут голосом — и твой год уже перед глазами.</p>
+    <a class="btn gold" href="https://t.me/sbylos_bot?start=site">Открыть в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Сбылось · <a href="https://t.me/sbylos_bot?start=site">@sbylos_bot</a> · <a href="https://aletheia-ai.ru/sbylos-oferta.html">Условия</a></div>
+</footer>
+
+</body>
+</html>
